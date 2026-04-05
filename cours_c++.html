@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Complet : C++ - Dev E-Learning</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style-cours.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="course-body">
+
+    <!-- ===== HEADER NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg main-header sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand header-brand d-flex align-items-center gap-2" href="../index.html">
+                <img src="../image/WhatsApp Image 2026-02-12 at 09.22.01 (1).jpeg" alt="Logo" class="logo">
+                <span class="titre">Dev E-Learning</span>
+            </a>
+            <button class="navbar-toggler custom-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1 py-2 py-lg-0">
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Accueil</a></li>
+                    <li class="nav-item"><a href="../aide.html" class="nav-link">Aide</a></li>
+                    <li class="nav-item"><a href="../login.html" class="nav-link">Connexion</a></li>
+                    <li class="nav-item"><a href="../progression.html" class="nav-link">Progression</a></li>
+                    <li class="nav-item"><a href="../all_cours.html" class="nav-link active">Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="course-layout container-fluid">
+        <div class="row">
+            <!-- ===== SIDEBAR (Sticky Desktop / Accordion Mobile) ===== -->
+            <aside class="col-lg-3 col-xl-2 course-sidebar-wrapper">
+                
+                <!-- 1. Bouton Mobile (Visible seulement sur petit écran) -->
+                <div class="mobile-chapter-toggle d-lg-none" 
+                     data-bs-toggle="collapse" 
+                     data-bs-target="#sidebarContent"
+                     aria-expanded="false">
+                    <span>📑 Sommaire du cours</span>
+                    <span class="toggle-arrow">▼</span>
+                </div>
+
+                <!-- 2. Contenu (Sticky sur desktop, Collapsible sur mobile) -->
+                <div class="sidebar-content collapse d-lg-block" id="sidebarContent">
+                    
+                    <!-- Titre Desktop uniquement -->
+                    <h3 class="desktop-title d-none d-lg-block">Sommaire du C++</h3>
+                    
+                    <ul class="chapter-list">
+                        <li><a href="#intro" class="active">1. Introduction & Différences C/C++</a></li>
+                        <li><a href="#io">2. Entrées/Sorties (cin/cout)</a></li>
+                        <li><a href="#classes">3. Classes et Objets</a></li>
+                        <li><a href="#heritage">4. Héritage</a></li>
+                        <li><a href="#polymorphisme">5. Polymorphisme</a></li>
+                    </ul>
+                    
+                    <div class="sidebar-footer"><p>Cours complet en une page</p></div>
+                </div>
+            </aside>
+
+            <!-- ===== CONTENU PRINCIPAL ===== -->
+            <main class="course-content col-lg-9 col-xl-10">
+                <section id="intro" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 1 : Introduction au C++</h2>
+                    <p>Le C++ est une extension du langage C qui ajoute la <strong>Programmation Orientée Objet (POO)</strong>.</p>
+                    <pre><div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Bonjour, monde en C++ !" &lt;&lt; endl;
+    return 0;
+}</div></pre>
+                    <div class="notes-section">
+                        <h3>📝 À retenir</h3>
+                        <p><code>endl</code> sert à passer à la ligne. <code>using namespace std;</code> évite d'écrire <code>std::</code> devant chaque commande standard.</p>
+                    </div>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="io" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 2 : Entrées et Sorties (cin / cout)</h2>
+                    <pre><div class="code-block">int age;
+cout &lt;&lt; "Quel est votre age ? ";
+cin &gt;&gt; age;
+cout &lt;&lt; "Vous avez " &lt;&lt; age &lt;&lt; " ans." &lt;&lt; endl;</div></pre>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="classes" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 3 : Classes et Objets</h2>
+                    <pre><div class="code-block">class Voiture {
+public:
+    string marque;
+    void rouler() {
+        cout &lt;&lt; "La " &lt;&lt; marque &lt;&lt; " roule !" &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Voiture maVoiture;
+    maVoiture.marque = "Toyota";
+    maVoiture.rouler();
+    return 0;
+}</div></pre>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="heritage" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 4 : L'Héritage</h2>
+                    <pre><div class="code-block">class Vehicule {
+public:
+    void klaxonner() { cout &lt;&lt; "Tut tut !" &lt;&lt; endl; }
+};
+
+class Voiture : public Vehicule {
+public:
+    void ouvrirToit() { cout &lt;&lt; "Toit ouvert." &lt;&lt; endl; }
+};
+
+int main() {
+    Voiture v;
+    v.klaxonner();
+    v.ouvrirToit();
+    return 0;
+}</div></pre>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="polymorphisme" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 5 : Le Polymorphisme</h2>
+                    <pre><div class="code-block">class Animal {
+public:
+    virtual void cri() { cout &lt;&lt; "..." &lt;&lt; endl; }
+};
+
+class Chien : public Animal {
+public:
+    void cri() override { cout &lt;&lt; "Wouaf !" &lt;&lt; endl; }
+};
+
+int main() {
+    Animal* a = new Chien();
+    a-&gt;cri(); // Affiche "Wouaf !"
+    return 0;
+}</div></pre>
+                    <div class="congrats-section text-center">
+                        <h3>🎉 Félicitations !</h3>
+                        <p>Vous maîtrisez les bases de la POO en C++.</p>
+                        <a href="../all_cours.html" class="btn-nav">Retour au catalogue</a>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <nav class="lesson-nav-fixed">
+        <a href="cours_c++.html" class="btn-nav-fixed prev"> ↻ </a>
+        <a href="../all_cours.html" class="btn-nav-fixed next">Tous les cours</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

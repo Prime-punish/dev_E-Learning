@@ -1,0 +1,224 @@
+/* Import Police */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Variables (Doivent correspondre à ton style.css global) */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --troisurd-color: #000264;
+    --background-color: #f5f5f5;
+    --text-color: #333333;
+    --locked-gray: #95a5a6;
+    --locked-bg: #ecf0f1;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    color: var(--text-color);
+}
+
+/* Conteneur Principal */
+.courses-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.section-title {
+    color: var(--troisurd-color);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* Grille Responsive */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Style de base des cartes */
+.course-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 5px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de survol uniquement pour les cours disponibles */
+.course-card.status-available:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* En-tête de carte (Icone + Badge) */
+.card-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.4rem;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Badges de statut */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-badge.available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.locked {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+/* Couleurs spécifiques par langage */
+.card-c { border-top-color: #555; }
+.card-c .card-icon { background: linear-gradient(135deg, #555, #333); }
+
+.card-cpp { border-top-color: #00599C; }
+.card-cpp .card-icon { background: linear-gradient(135deg, #00599C, #004475); }
+
+.card-html { border-top-color: #E34F26; }
+.card-html .card-icon { background: linear-gradient(135deg, #E34F26, #cb3b15); }
+
+.card-css { border-top-color: #1572B6; }
+.card-css .card-icon { background: linear-gradient(135deg, #1572B6, #0f5a8a); }
+
+.card-js { border-top-color: #F7DF1E; }
+.card-js .card-icon { background: linear-gradient(135deg, #F7DF1E, #dcb800); color: #333; }
+
+.card-python { border-top-color: #3776AB; }
+.card-python .card-icon { background: linear-gradient(135deg, #3776AB, #2b5b84); }
+
+.card-php { border-top-color: #777BB4; }
+.card-php .card-icon { background: linear-gradient(135deg, #777BB4, #5a5e8a); }
+
+/* Contenu Texte */
+.course-card h3 {
+    font-size: 1.3rem;
+    margin: 10px 0;
+    color: var(--text-color);
+}
+
+.course-card p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* Pied de carte (Compteur + Bouton) */
+.card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.chapters-count {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 600;
+}
+
+.btn-course {
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Style Bouton Disponible */
+.card-c .btn-course { color: #555; border-color: #555; }
+.card-c .btn-course:hover { background: #555; color: white; }
+
+.card-cpp .btn-course { color: #00599C; border-color: #00599C; }
+.card-cpp .btn-course:hover { background: #00599C; color: white; }
+
+.card-html .btn-course { color: #E34F26; border-color: #E34F26; }
+.card-html .btn-course:hover { background: #E34F26; color: white; }
+
+/* --- STYLE DES COURS VERROUILLÉS --- */
+.course-card.status-locked {
+    background-color: #fafafa;
+    opacity: 0.8;
+    filter: grayscale(80%); /* Rend la carte presque noir et blanc */
+    pointer-events: none; /* Empêche tout clic sur la carte */
+    border-top-color: var(--locked-gray);
+}
+
+.course-card.status-locked .card-icon {
+    background: #ccc !important;
+    color: #666 !important;
+}
+
+.course-card.status-locked h3, 
+.course-card.status-locked p {
+    color: #777;
+}
+
+.locked-btn {
+    background: #e0e0e0;
+    color: #999;
+    border: none;
+    cursor: not-allowed;
+}
+
+/* Overlay optionnel pour afficher un message de prérequis au survol (si on réactive pointer-events pour le hover uniquement, mais ici on garde simple) */
+.lock-overlay {
+    display: none; /* Caché par défaut */
+}
+
+/* Responsive Mobile */
+@media (max-width: 600px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+}

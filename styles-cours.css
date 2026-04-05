@@ -1,0 +1,246 @@
+/* Police spéciale pour le code */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+
+
+.titre{
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+
+.course-body {
+    background-color: #f4f6f8;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Mise en page Grid : Sidebar + Contenu */
+.course-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Sidebar fixe 280px, reste fluide */
+    min-height: calc(100vh - 80px); /* Hauteur totale moins le header */
+}
+
+/* --- SIDEBAR (Menu des chapitres) --- */
+.course-sidebar {
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    padding: 30px 20px;
+    position: sticky;
+    top: 80px; /* Reste fixe quand on scrolle */
+    height: fit-content;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+.course-sidebar h3 {
+    color: var(--troisurd-color);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+}
+
+.chapter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chapter-list li {
+    margin-bottom: 10px;
+}
+
+.chapter-list a {
+    text-decoration: none;
+    color: #555;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.chapter-list a:hover {
+    background-color: #f0f0f0;
+    color: var(--primary-color);
+}
+
+/* Style du chapitre actif */
+.chapter-list a.active {
+    background-color: var(--troisurd-color);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 2, 100, 0.2);
+}
+
+/* Barre de progression */
+.sidebar-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.progress-bar {
+    background: #eee;
+    height: 6px;
+    border-radius: 3px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--secondary-color);
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+/* --- CONTENU PRINCIPAL --- */
+.course-content {
+    padding: 40px 60px;
+    background: white;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.lesson-title {
+    color: var(--troisurd-color);
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.lesson-text h3 {
+    color: var(--primary-color);
+    margin-top: 30px;
+}
+
+.lesson-text p, .lesson-text ul {
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* Style du bloc de code */
+.code-block {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    border-left: 5px solid var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Section Notes */
+.notes-section {
+    margin-top: 50px;
+    background: #fff8e1; /* Fond jaune très clair pour rappeler les notes */
+    border: 1px solid #ffe0b2;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.notes-header h3 {
+    margin: 0;
+    color: #d35400;
+}
+
+.badge {
+    background: #ff9800;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.notes-content ul {
+    margin-bottom: 20px;
+}
+
+.btn-download {
+    background: transparent;
+    border: 2px solid #d35400;
+    color: #d35400;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-download:hover {
+    background: #d35400;
+    color: white;
+}
+
+/* Navigation Bas de page */
+.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+}
+
+.btn-nav {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-nav:not(.disabled) {
+    background: var(--troisurd-color);
+    color: white;
+}
+
+.btn-nav:not(.disabled):hover {
+    background: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.btn-nav.disabled {
+    background: #eee;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+    .course-layout {
+        grid-template-columns: 1fr; /* Une seule colonne */
+    }
+
+    .course-sidebar {
+        position: relative;
+        top: 0;
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+        max-height: none;
+        padding: 20px;
+    }
+    
+    /* Optionnel : Rendre la sidebar rétractable sur mobile avec details/summary si trop long */
+    
+    .course-content {
+        padding: 20px;
+    }
+    
+    .lesson-title {
+        font-size: 1.5rem;
+    }
+}

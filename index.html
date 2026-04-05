@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dev E-Learning</title>
+    <link rel="stylesheet" href="style.css">
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg main-header sticky-top">
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand header-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="image/WhatsApp Image 2026-02-12 at 09.22.01 (1).jpeg" alt="Logo" class="logo">
+                <span class="titre">Dev E-Learning</span>
+            </a>
+
+            <button class="navbar-toggler custom-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+
+            <!-- Nav Links -->
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1 py-2 py-lg-0">
+                    <li class="nav-item"><a href="index.html" class="nav-link active">Accueil</a></li>
+                    <li class="nav-item"><a href="aide.html" class="nav-link">Aide</a></li>
+                    <li class="nav-item"><a href="login.html" class="nav-link">Connexion</a></li>
+                    <li class="nav-item"><a href="progression.html" class="nav-link">Progression</a></li>
+                    <li class="nav-item"><a href="all_cours.html" class="nav-link">Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- ===== FIN NAVBAR ===== -->
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h2 class="hero-title">Devenez Développeur <span class="highlight">Dès Aujourd'hui</span></h2>
+            <p class="hero-subtitle">Maîtrisez le C, C++, HTML, CSS et plus encore avec nos cours structurés par chapitres. Une méthode claire, pratique et adaptée aux étudiants.</p>
+            <div class="hero-buttons">
+                <a href="signup.html" class="btn-primary">Commencer Gratuitement</a>
+                <a href="all_cours.html" class="btn-secondary">Voir le Catalogue</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="code-visual">
+                <span class="line">&lt;code&gt;</span><br>
+                <span class="line">&nbsp;&nbsp;while(alive) {</span><br>
+                <span class="line">&nbsp;&nbsp;&nbsp;&nbsp;learn();</span><br>
+                <span class="line">&nbsp;&nbsp;&nbsp;&nbsp;create();</span><br>
+                <span class="line">&nbsp;&nbsp;}</span><br>
+                <span class="line">&lt;/code&gt;</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h3 class="section-title">Pourquoi choisir Dev E-Learning ?</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-book-open"></i>
+                <h4>Cours Structurés</h4>
+                <p>Des chapitres clairs, du débutant à l'expert, avec des résumés à chaque étape.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-laptop-code"></i>
+                <h4>100% Pratique</h4>
+                <p>Apprenez en écrivant du code réel. Des exemples concrets pour chaque concept.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Suivi de Progression</h4>
+                <p>Visualisez votre avancement, gagnez des XP et débloquez de nouveaux niveaux.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="preview-section">
+        <h3 class="section-title">Nos Cours Populaires</h3>
+        <p class="section-subtitle">Commencez par les fondamentaux accessibles dès maintenant.</p>
+        <div class="courses-preview-grid">
+            <div class="preview-card card-c">
+                <div class="preview-icon">C</div>
+                <h4>Langage C</h4>
+                <p>La base de tous les langages modernes.</p>
+                <a href="cours_c.html" class="btn-small">Découvrir</a>
+            </div>
+            <div class="preview-card card-cpp">
+                <div class="preview-icon">C++</div>
+                <h4>C++ Orienté Objet</h4>
+                <p>Puissance et structure pour logiciels complexes.</p>
+                <a href="cours_c++.html" class="btn-small">Découvrir</a>
+            </div>
+            <div class="preview-card card-html">
+                <div class="preview-icon">&lt;/&gt;</div>
+                <h4>HTML5 Web</h4>
+                <p>Créez vos premières pages web instantanément.</p>
+                <a href="cours_html.html" class="btn-small">Découvrir</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="all_cours.html" class="btn-outline">Voir tous les cours <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-item"><h3>7+</h3><p>Langages Disponibles</p></div>
+        <div class="stat-item"><h3>50+</h3><p>Chapitres Détaillés</p></div>
+        <div class="stat-item"><h3>100%</h3><p>Gratuit & Accessible</p></div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>Dev E-Learning</h3>
+                <p>NextGen Dev</p>
+            </div>
+            <div class="footer-links">
+                <a href="all_cours.html">Cours</a>
+                <a href="progression.html">Progression</a>
+                <a href="aide.html">Aide</a>
+                <a href="login.html">Connexion</a>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Projet par Ferdelus Christian Wendy</p>
+            <p class="text-footer">&copy; 2026 Dev E-Learning - NextGen Dev </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Complet : Langage C - Dev E-Learning</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style-cours.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="course-body">
+
+    <!-- ===== HEADER NAVBAR BOOTSTRAP ===== -->
+    <nav class="navbar navbar-expand-lg main-header sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand header-brand d-flex align-items-center gap-2" href="../index.html">
+                <img src="../image/WhatsApp Image 2026-02-12 at 09.22.01 (1).jpeg" alt="Logo" class="logo">
+                <span class="titre">Dev E-Learning</span>
+            </a>
+            <button class="navbar-toggler custom-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1 py-2 py-lg-0">
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Accueil</a></li>
+                    <li class="nav-item"><a href="../aide.html" class="nav-link">Aide</a></li>
+                    <li class="nav-item"><a href="../login.html" class="nav-link">Connexion</a></li>
+                    <li class="nav-item"><a href="../progression.html" class="nav-link">Progression</a></li>
+                    <li class="nav-item"><a href="../all_cours.html" class="nav-link active">Cours</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- ===== FIN NAVBAR ===== -->
+
+    <div class="course-layout container-fluid">
+        <div class="row">
+            <!-- ===== SIDEBAR (Sticky Desktop / Accordion Mobile) ===== -->
+            <aside class="col-lg-3 col-xl-2 course-sidebar-wrapper">
+                
+                <!-- 1. Bouton Mobile (Visible seulement sur petit écran) -->
+                <div class="mobile-chapter-toggle d-lg-none" 
+                     data-bs-toggle="collapse" 
+                     data-bs-target="#sidebarContent"
+                     aria-expanded="false">
+                    <span>📑 Sommaire du cours</span>
+                    <span class="toggle-arrow">▼</span>
+                </div>
+
+                <!-- 2. Contenu (Sticky sur desktop, Collapsible sur mobile) -->
+                <div class="sidebar-content collapse d-lg-block" id="sidebarContent">
+                    
+                    <!-- Titre Desktop uniquement -->
+                    <h3 class="desktop-title d-none d-lg-block">Sommaire du C</h3>
+                    
+                    <ul class="chapter-list">
+                        <li><a href="#intro" class="active">1. Introduction</a></li>
+                        <li><a href="#variables">2. Variables & Types</a></li>
+                        <li><a href="#conditions">3. Conditions (If/Else)</a></li>
+                        <li><a href="#boucles">4. Les Boucles</a></li>
+                        <li><a href="#fonctions">5. Les Fonctions</a></li>
+                        <li><a href="#pointeurs">6. Pointeurs</a></li>
+                        <li><a href="#structures">7. Structures</a></li>
+                    </ul>
+                    
+                    <div class="sidebar-footer">
+                        <p>Cours complet en une page</p>
+                        <small>Naviguez facilement entre les chapitres.</small>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- ===== CONTENU PRINCIPAL ===== -->
+            <main class="course-content col-lg-9 col-xl-10">
+                <section id="intro" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 1 : Introduction au langage C</h2>
+                    <p>Bienvenue dans ce cours complet. Le C est un langage puissant, créé dans les années 70, qui reste aujourd'hui la base de nombreux systèmes d'exploitation et langages modernes.</p>
+                    <h3>Pourquoi apprendre le C ?</h3>
+                    <ul>
+                        <li><strong>Performance :</strong> Il est très rapide car proche du matériel.</li>
+                        <li><strong>Fondations :</strong> Comprendre le C aide à maîtriser le C++, Java, Python, etc.</li>
+                        <li><strong>Contrôle :</strong> Vous gérez directement la mémoire de l'ordinateur.</li>
+                    </ul>
+                    <pre><div class="code-block">#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Bonjour, je suis Christian !\n");
+    return 0;
+}</div></pre>
+                    <div class="notes-section">
+                        <h3>📝 À retenir</h3>
+                        <p>La fonction <code>main()</code> est le point d'entrée obligatoire. Tout programme C commence son exécution ici.</p>
+                    </div>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="variables" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 2 : Variables et Types de Données</h2>
+                    <p>Une variable est comme une <strong>boîte étiquetée</strong> dans la mémoire où l'on stocke une valeur.</p>
+                    <h3>Les types principaux</h3>
+                    <ul>
+                        <li><code>int</code> : Nombres entiers (ex: 10, -5, 2024).</li>
+                        <li><code>float</code> : Nombres décimaux (ex: 3.14, -0.5).</li>
+                        <li><code>char</code> : Un seul caractère (ex: 'A', 'z').</li>
+                        <li><code>double</code> : Décimaux très précis.</li>
+                    </ul>
+                    <pre><div class="code-block">int age = 20;
+float prix = 19.99;
+char lettre = 'C';
+
+printf("Age : %d\n", age);
+printf("Prix : %.2f\n", prix);
+printf("Lettre : %c\n", lettre);</div></pre>
+                    <div class="notes-section">
+                        <div class="notes-header"><h3>📝 Notes & Astuces</h3><span class="badge">Important</span></div>
+                        <div class="notes-content">
+                            <ul>
+                                <li>Toujours terminer une instruction par un point-virgule <code>;</code>.</li>
+                                <li>Formats <code>printf</code> : <code>%d</code> (int), <code>%f</code> (float), <code>%c</code> (char), <code>%s</code> (texte).</li>
+                                <li>Un nom de variable ne peut pas commencer par un chiffre ni contenir d'espaces.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="conditions" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 3 : Les Conditions (If / Else)</h2>
+                    <p>Les conditions permettent à votre programme de prendre des décisions.</p>
+                    <pre><div class="code-block">int note = 15;
+
+if (note >= 10) {
+    printf("Bravo, vous avez réussi !\n");
+} else if (note == 9) {
+    printf("Presque ! Une petite révision suffira.\n");
+} else {
+    printf("Désolé, vous devez recommencer.\n");
+}</div></pre>
+                    <div class="notes-section">
+                        <h3>📝 Logique de programmation</h3>
+                        <p><code>=</code> sert à <strong>assigner</strong> une valeur, tandis que <code>==</code> sert à <strong>comparer</strong> deux valeurs.</p>
+                    </div>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="boucles" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 4 : Les Boucles (Loops)</h2>
+                    <p>Les boucles permettent de répéter un bloc de code plusieurs fois.</p>
+                    <h3>1. La boucle FOR</h3>
+                    <pre><div class="code-block">for (int i = 1; i <= 5; i++) {
+    printf("Compteur : %d\n", i);
+}</div></pre>
+                    <h3>2. La boucle WHILE</h3>
+                    <pre><div class="code-block">int compteur = 1;
+while (compteur <= 5) {
+    printf("While : %d\n", compteur);
+    compteur++;
+}</div></pre>
+                    <div class="notes-section">
+                        <div class="notes-header"><h3>📝 Attention aux boucles infinies</h3><span class="badge">Danger</span></div>
+                        <div class="notes-content"><p>Dans une boucle <code>while</code>, assurez-vous que la condition deviendra fausse à un moment !</p></div>
+                    </div>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="fonctions" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 5 : Les Fonctions</h2>
+                    <p>Une fonction est un bloc de code réutilisable qui effectue une tâche spécifique.</p>
+                    <pre><div class="code-block">int addition(int a, int b) {
+    int resultat = a + b;
+    return resultat;
+}
+
+int main() {
+    int somme = addition(5, 10);
+    printf("La somme est : %d\n", somme);
+    return 0;
+}</div></pre>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="pointeurs" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 6 : Les Pointeurs</h2>
+                    <p>Un pointeur est une variable qui stocke <strong>l'adresse mémoire</strong> d'une autre variable.</p>
+                    <pre><div class="code-block">int nombre = 42;
+int *ptr = &nombre;
+
+printf("Valeur : %d\n", nombre);
+printf("Adresse : %p\n", ptr);
+printf("Via pointeur : %d\n", *ptr);
+
+*ptr = 100;
+printf("Nouvelle valeur : %d\n", nombre);</div></pre>
+                    <hr class="section-separator">
+                </section>
+
+                <section id="structures" class="lesson-section">
+                    <h2 class="lesson-title">Chapitre 7 : Les Structures (Struct)</h2>
+                    <p>Les structures permettent de regrouper plusieurs variables de types différents sous un même nom.</p>
+                    <pre><div class="code-block">struct Etudiant {
+    char nom[50];
+    int age;
+    float moyenne;
+};
+
+int main() {
+    struct Etudiant etu1;
+    strcpy(etu1.nom, "Christian");
+    etu1.age = 20;
+    etu1.moyenne = 16.5;
+    printf("Nom : %s\n", etu1.nom);
+    return 0;
+}</div></pre>
+                    <div class="congrats-section text-center">
+                        <h3>🎉 Félicitations !</h3>
+                        <p>Vous avez terminé les bases du langage C.</p>
+                        <a href="../all_cours.html" class="btn-nav">Retour au catalogue des cours</a>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <nav class="lesson-nav-fixed">
+        <a href="cours_c.html" class="btn-nav-fixed prev"> ↻ </a>
+        <a href="../all_cours.html" class="btn-nav-fixed next">Tous les cours</a>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
